@@ -1,0 +1,304 @@
+{% extends 'base.html' %}
+{% block title %}ROI Dashboard{% endblock %}
+{% block content %}
+<h4 class="page-title">Welcome to your ROI Universe <i class="fa-solid fa-sparkles"></i></h4>
+<p class="text-muted">Your intelligent investment companion is here to help maximize returns.</p>
+
+<!-- Real-time Market Data Section -->
+<div class="row g-3 mt-2">
+    <div class="col-12">
+        <div class="panel-card">
+            <div class="panel-title">
+                <i class="fa-solid fa-chart-line me-2"></i>Real-time Market Data
+                <button class="btn btn-sm btn-outline-primary ms-2" id="btnRefreshMarket">
+                    <i class="fa-solid fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <div id="marketDataContainer" class="row g-2">
+                <!-- Market data will be populated here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-2">
+	<div class="col-md-3">
+		<div class="metric-card">
+			<div class="icon bg-primary"><i class="fa-solid fa-chart-line"></i></div>
+			<div class="metric-value" id="totalRoi">28.5%</div>
+			<div class="metric-label">Total ROI</div>
+			<div class="metric-trend text-success">+5.2%</div>
+		</div>
+	</div>
+	<div class="col-md-3">
+		<div class="metric-card">
+			<div class="icon bg-info"><i class="fa-solid fa-dollar-sign"></i></div>
+			<div class="metric-value" id="investmentValue">$2.4M</div>
+			<div class="metric-label">Investment Value</div>
+			<div class="metric-trend text-success">+12.3%</div>
+		</div>
+	</div>
+	<div class="col-md-3">
+		<div class="metric-card">
+			<div class="icon bg-warning"><i class="fa-solid fa-bullseye"></i></div>
+			<div class="metric-value" id="targetAchievement">114%</div>
+			<div class="metric-label">Target Achievement</div>
+			<div class="metric-trend text-success">+14%</div>
+		</div>
+	</div>
+	<div class="col-md-3">
+		<div class="metric-card">
+			<div class="icon bg-lightning"><i class="fa-solid fa-bolt"></i></div>
+			<div class="metric-value" id="efficiencyScore">92%</div>
+			<div class="metric-label">Efficiency Score</div>
+			<div class="metric-trend text-danger">-2.1%</div>
+		</div>
+	</div>
+</div>
+
+<div class="row mt-3 g-3">
+	<div class="col-lg-6">
+		<div class="panel-card">
+			<div class="panel-title">ROI Trend Analysis <span class="text-muted small">Monthly performance vs target</span></div>
+			<canvas id="roiTrend" height="120"></canvas>
+		</div>
+	</div>
+	<div class="col-lg-6">
+		<div class="panel-card">
+			<div class="panel-title">Market Sentiment Analysis</div>
+			<canvas id="sentimentChart" height="120"></canvas>
+		</div>
+	</div>
+</div>
+
+<div class="row mt-3 g-3">
+	<div class="col-lg-8">
+		<div class="panel-card">
+			<div class="panel-title">
+				<i class="fa-solid fa-newspaper me-2"></i>Latest Financial News
+				<button class="btn btn-sm btn-outline-primary ms-2" id="btnRefreshNews">
+                    <i class="fa-solid fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+			<div id="newsContainer" class="news-list">
+				<!-- News items will be populated here -->
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-4">
+		<div class="panel-card">
+			<div class="panel-title"><i class="fa-solid fa-bolt me-2"></i>AI Insights</div>
+			<div id="insightsList" class="insights-list"></div>
+			<div class="d-flex justify-content-end">
+				<button class="btn btn-primary" id="btnRunAgents"><i class="fa-solid fa-play me-2"></i>Run Agents</button>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+	// Global variables for charts
+	let roiChart, sentimentChart;
+	
+	// Initialize charts
+	function initializeCharts() {
+		const roiCtx = document.getElementById('roiTrend');
+		if (roiCtx) {
+			roiChart = new Chart(roiCtx, {
+				type: 'line',
+				data: {
+					labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'],
+					datasets: [{
+						label: 'ROI %',
+						data: [12,14,16,19,22,25,27,30],
+						borderColor: '#60a5fa',
+						backgroundColor: 'rgba(96,165,250,0.2)',
+						tension: 0.35,
+						fill: true
+					}]
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false
+				}
+			});
+		}
+
+		const sentimentCtx = document.getElementById('sentimentChart');
+		if (sentimentCtx) {
+			sentimentChart = new Chart(sentimentCtx, {
+				type: 'doughnut',
+				data: {
+					labels: ['Positive', 'Neutral', 'Negative'],
+					datasets: [{
+						data: [60, 25, 15],
+						backgroundColor: ['#10b981', '#6b7280', '#ef4444'],
+						borderWidth: 0
+					}]
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					plugins: {
+						legend: {
+							position: 'bottom'
+						}
+					}
+				}
+			});
+		}
+	}
+
+	// Load market data
+	async function loadMarketData() {
+		try {
+			const response = await fetch('/api/run-single-agent/financial_data_agent', {method: 'POST'});
+			const data = await response.json();
+			
+			if (data.result && data.result.market_data) {
+				displayMarketData(data.result.market_data);
+				updateSentimentChart(data.result.sentiment_analysis);
+			}
+		} catch (error) {
+			console.error('Error loading market data:', error);
+		}
+	}
+
+	// Display market data
+	function displayMarketData(marketData) {
+		const container = document.getElementById('marketDataContainer');
+		container.innerHTML = '';
+		
+		marketData.forEach(item => {
+			const changeClass = item.change_percent >= 0 ? 'text-success' : 'text-danger';
+			const changeIcon = item.change_percent >= 0 ? 'fa-arrow-up' : 'fa-arrow-down';
+			
+			const card = document.createElement('div');
+			card.className = 'col-md-3 col-sm-6';
+			card.innerHTML = `
+				<div class="market-card">
+					<div class="d-flex justify-content-between align-items-center">
+						<div>
+							<div class="market-symbol">${item.symbol}</div>
+							<div class="market-price">$${item.price.toFixed(2)}</div>
+						</div>
+						<div class="text-end">
+							<div class="market-change ${changeClass}">
+								<i class="fa-solid ${changeIcon}"></i> ${item.change_percent.toFixed(2)}%
+							</div>
+							<div class="market-volume">Vol: ${item.volume.toLocaleString()}</div>
+						</div>
+					</div>
+				</div>
+			`;
+			container.appendChild(card);
+		});
+	}
+
+	// Update sentiment chart
+	function updateSentimentChart(sentimentData) {
+		if (sentimentChart && sentimentData) {
+			const positive = sentimentData.positive_count || 0;
+			const negative = sentimentData.negative_count || 0;
+			const neutral = (sentimentData.total_symbols || 0) - positive - negative;
+			
+			sentimentChart.data.datasets[0].data = [positive, neutral, negative];
+			sentimentChart.update();
+		}
+	}
+
+	// Load news data
+	async function loadNewsData() {
+		try {
+			const response = await fetch('/api/run-single-agent/real_time_news_agent', {method: 'POST'});
+			const data = await response.json();
+			
+			if (data.result && data.result.news_data) {
+				displayNewsData(data.result.news_data);
+			}
+		} catch (error) {
+			console.error('Error loading news data:', error);
+		}
+	}
+
+	// Display news data
+	function displayNewsData(newsData) {
+		const container = document.getElementById('newsContainer');
+		container.innerHTML = '';
+		
+		newsData.slice(0, 5).forEach(item => {
+			const sentimentClass = item.sentiment_score > 0.6 ? 'text-success' : 
+								  item.sentiment_score < 0.4 ? 'text-danger' : 'text-muted';
+			
+			const newsItem = document.createElement('div');
+			newsItem.className = 'news-item';
+			newsItem.innerHTML = `
+				<div class="d-flex justify-content-between align-items-start">
+					<div class="flex-grow-1">
+						<div class="news-title">
+							<a href="${item.url}" target="_blank" class="text-decoration-none">${item.title}</a>
+						</div>
+						<div class="news-description text-muted small">${item.description}</div>
+						<div class="news-meta">
+							<span class="badge bg-secondary">${item.source}</span>
+							<span class="text-muted small ms-2">${new Date(item.published_at).toLocaleDateString()}</span>
+						</div>
+					</div>
+					<div class="ms-2">
+						<span class="badge ${sentimentClass}">${(item.sentiment_score * 100).toFixed(0)}%</span>
+					</div>
+				</div>
+			`;
+			container.appendChild(newsItem);
+		});
+	}
+
+	// Event listeners
+	document.addEventListener('DOMContentLoaded', function() {
+		initializeCharts();
+		loadMarketData();
+		loadNewsData();
+		
+		// Refresh market data
+		document.getElementById('btnRefreshMarket').addEventListener('click', loadMarketData);
+		
+		// Refresh news data
+		document.getElementById('btnRefreshNews').addEventListener('click', loadNewsData);
+		
+		// Run all agents
+		document.getElementById('btnRunAgents').addEventListener('click', async () => {
+			const btn = document.getElementById('btnRunAgents');
+			btn.disabled = true; 
+			btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Running...';
+			
+			try {
+				const res = await fetch('/api/run-agents', {method: 'POST'});
+				const data = await res.json();
+				const list = document.getElementById('insightsList');
+				list.innerHTML = '';
+				
+				data.results.forEach(r => {
+					const item = document.createElement('div');
+					item.className = 'insight-item';
+					item.innerHTML = `
+						<div class="d-flex justify-content-between">
+							<strong>${r.agent}</strong>
+							<span class="badge bg-success">${(r.confidence*100).toFixed(0)}%</span>
+						</div>
+						<div class="small text-muted mt-1">${r.insight}</div>
+						${r.sentiment_avg !== undefined ? 
+							`<div class='small mt-1 text-warning'>Sentiment avg: ${r.sentiment_avg.toFixed(3)} (${r.sentiment_records} recs)</div>` : 
+							''}
+					`;
+					list.appendChild(item);
+				});
+			} finally {
+				btn.disabled = false; 
+				btn.innerHTML = '<i class="fa-solid fa-play me-2"></i>Run Agents';
+			}
+		});
+	});
+</script>
+{% endblock %}

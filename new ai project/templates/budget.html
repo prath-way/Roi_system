@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Budget Allocation{% endblock %}
+{% block content %}
+<h4 class="page-title">Smart Budget Allocation</h4>
+<div class="row g-3">
+	<div class="col-lg-6">
+		<div class="panel-card">
+			<div class="panel-title">Allocation Settings</div>
+			<div id="sliders"></div>
+			<div class="d-flex justify-content-between mt-3">
+				<div class="small text-muted">Total: <span id="totalPct">0%</span></div>
+				<button class="btn btn-primary" id="saveAlloc"><i class="fa-solid fa-floppy-disk me-2"></i>Save Allocation</button>
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-6">
+		<div class="panel-card">
+			<div class="panel-title">Portfolio Distribution</div>
+			<canvas id="donutChart" height="200"></canvas>
+		</div>
+	</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+	const categories = [
+		{key:'Stocks', min:0, max:100, value:40},
+		{key:'Bonds', min:0, max:100, value:25},
+		{key:'Cryptocurrency', min:0, max:100, value:15},
+		{key:'Commodities', min:0, max:100, value:10},
+		{key:'Cash', min:0, max:100, value:10},
+	];
+	const sliders = document.getElementById('sliders');
+	function renderSliders(){
+		sliders.innerHTML='';
+		categories.forEach((c, idx)=>{
+			const row = document.createElement('div');
+			row.className='mb-3';
+			row.innerHTML = `
+				<div class='d-flex justify-content-between text-white'><div>${c.key}</div><div><strong>${c.value}%</strong></div></div>
+				<input type='range' class='form-range' min='${c.min}' max='${c.max}' value='${c.value}' data-idx='${idx}'>
+			`;
+			sliders.appendChild(row);
+		});
+		updateTotal();
+	}
+	function updateTotal(){
+		const total = categories.reduce((s,c)=>s+c.value,0);
+		document.getElementById('totalPct').textContent = total + '%';
+		updateDonut();
+	}
+	sliders.addEventListener('input', (e)=>{
+		if(e.target.matches('.form-range')){
+			const idx = +e.target.getAttribute('data-idx');
+			categories[idx].value = +e.target.value;
+			renderSliders();
+		}
+	});
+
+	let donut;
+	function updateDonut(){
+		const ctx = document.getElementById('donutChart');
+		const labels = categories.map(c=>c.key);
+		const values = categories.map(c=>c.value);
+		if(!donut){
+			donut = new Chart(ctx, {type:'doughnut', data:{labels, datasets:[{data: values, backgroundColor:['#60a5fa','#a78bfa','#34d399','#fbbf24','#f472b6']}]} , options:{plugins:{legend:{labels:{color:'#cbd5e1'}}}}});
+		}else{
+			donut.data.datasets[0].data = values; donut.update();
+		}
+	}
+	renderSliders();
+</script>
+{% endblock %}

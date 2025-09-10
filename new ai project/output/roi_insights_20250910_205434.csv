@@ -1,0 +1,13 @@
+agent,insight,confidence,sentiment_avg,sentiment_records
+Risk Analyzer Agent,Volatility moderate; recommend phased budget increases with stop-loss triggers.,0.78,,
+Market Forecast Agent,Demand expected to rise 5-8% next quarter; monitor seasonal uplift.,0.72,,
+Finance Optimization Agent,Allocate +10% to high-ROI channels; reassign underperforming spend to experiments.,0.81,,
+Sustainability ROI Agent,Green packaging increases LTV in eco segments; pilot in two regions.,0.69,,
+LLM + External Knowledge ROI Agent,Sentiment trends and market cues favor a conservative scale-up; monitor signals weekly. Ingested 6 rows of external data. Average sentiment=0.191 from 5 records.,0.76,0.19149999999999998,5
+Self-Learning ROI Agent,Model retrained 1 times. Predicted ROI: 50.0%. Recent accuracy: -84.0%. Recommend aggressive investment strategy.,0.5,,
+Auto-Budget Allocator Agent,"Optimized budget allocation completed. Total expected ROI: 26.7%. Digital Marketing: 216k, Product Dev: 319k, Sales Ops: 283k, R&D: 183k. Using genetic algorithm optimization.",0.95,,
+XAI ROI Attribution Agent,"ROI Attribution Analysis: Current ROI is 21.0%. Top drivers: brand_awareness (positive, 0.019), conversion_rate (positive, 0.014), seasonal_factor (positive, 0.010). ",0.5,,
+ROI Calculator & Investment Analyzer,"Analyzed 10 investments with 41.8% portfolio return. Recommendations: 8 Buy, 2 Hold, 0 Sell. Top performers: NFLX(146.3%), NVDA(107.0%), GOOGL(101.0%) Low risk portfolio",0.765,,
+Real-time Financial Data Agent,"Tracked 10 symbols with bullish sentiment. Top gainers: AAPL(1.5%), GOOGL(1.5%), MSFT(1.5%) Market trending up with 1.5% average change. Economic indicators: 4 metrics available.",0.9,,
+Real-time News & Sentiment Agent,Analyzed 5 recent financial news articles. Sentiment: positive (confidence: 0.90). Strong positive news sentiment suggests bullish market conditions. Positive articles: 5,0.9,,
+Investment Chatbot & Financial Advisor,,0.9,,

@@ -1,0 +1,619 @@
+{% extends "base.html" %}
+
+{% block title %}ROI Analysis{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="fa-solid fa-calculator me-2"></i>ROI Analysis</h2>
+        <div>
+            <button class="btn btn-primary" id="btnRefreshROI">
+                <i class="fa-solid fa-sync-alt"></i> Refresh Analysis
+            </button>
+            <button class="btn btn-success ms-2" id="btnExportPDF" disabled>
+                <i class="fa-solid fa-file-pdf"></i> Export PDF Memo
+            </button>
+        </div>
+    </div>
+
+    <!-- Portfolio Summary -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="icon bg-primary"><i class="fa-solid fa-dollar-sign"></i></div>
+                    <span class="badge bg-success">Total Value</span>
+                </div>
+                <div class="mt-2" id="totalValue">$0</div>
+                <div class="small text-muted">Portfolio Value</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="icon bg-success"><i class="fa-solid fa-chart-line"></i></div>
+                    <span class="badge bg-success">Return</span>
+                </div>
+                <div class="mt-2" id="totalReturn">0%</div>
+                <div class="small text-muted">Total Return</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="icon bg-warning"><i class="fa-solid fa-exclamation-triangle"></i></div>
+                    <span class="badge bg-warning">Risk</span>
+                </div>
+                <div class="mt-2" id="avgRisk">0</div>
+                <div class="small text-muted">Average Risk Score</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="icon bg-info"><i class="fa-solid fa-thumbs-up"></i></div>
+                    <span class="badge bg-info">Buy</span>
+                </div>
+                <div class="mt-2" id="buyCount">0</div>
+                <div class="small text-muted">Buy Recommendations</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-3 mb-3">
+        <div class="col-lg-6">
+            <div class="panel-card">
+                <div class="panel-title">
+                    <i class="fa-solid fa-chart-line me-2"></i>ROI Performance
+                </div>
+                <canvas id="roiChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel-card">
+                <div class="panel-title">
+                    <i class="fa-solid fa-chart-scatter me-2"></i>Risk vs Return
+                </div>
+                <canvas id="riskReturnChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Table -->
+    <div class="row g-3 mb-3">
+        <div class="col-12">
+            <div class="panel-card">
+                <div class="panel-title">
+                    <i class="fa-solid fa-table me-2"></i>Investment Analysis
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Current Price</th>
+                                <th>Total Return</th>
+                                <th>Annualized ROI</th>
+                                <th>Sharpe Ratio</th>
+                                <th>Risk Score</th>
+                                <th>Recommendation</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="investmentTable">
+                            <!-- Investment data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Metrics and Insights -->
+    <div class="row g-3 mb-3">
+        <div class="col-lg-8">
+            <div class="panel-card">
+                <div class="panel-title">
+                    <i class="fa-solid fa-chart-bar me-2"></i>Performance Metrics
+                </div>
+                <div id="performanceMetrics" class="row g-2">
+                    <!-- Performance metrics will be populated here -->
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="panel-card">
+                <div class="panel-title">
+                    <i class="fa-solid fa-lightbulb me-2"></i>Investment Insights
+                </div>
+                <div id="investmentInsights" class="insights-list">
+                    <!-- Insights will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Risk Metrics -->
+    <div class="row g-3 mb-3">
+        <div class="col-12">
+            <div class="panel-card">
+                <div class="panel-title">
+                    <i class="fa-solid fa-shield-alt me-2"></i>Enhanced Risk Analysis
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover" id="riskMetricsTable">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Beta</th>
+                                <th>VaR (95%)</th>
+                                <th>Sortino</th>
+                                <th>Calmar</th>
+                                <th>Jensen Alpha</th>
+                                <th>Market Corr</th>
+                                <th>Systematic Risk</th>
+                                <th>Unsystematic Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Risk metrics will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Explainability Section -->
+    <div class="row mt-3 g-3">
+        <div class="col-12">
+            <div class="panel-card">
+                <div class="panel-title d-flex align-items-center justify-content-between">
+                    <span><i class="fa-solid fa-brain me-2"></i>Explainability & Decisions</span>
+                    <button class="btn btn-sm btn-outline-secondary" id="btnToggleWeights">Toggle Weights</button>
+                </div>
+                <div id="explainabilityContainer" class="row g-3">
+                    <!-- Thesis cards and rationale will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Global variables for charts
+    let roiChart, riskReturnChart;
+    
+    // Initialize charts
+    function initializeCharts() {
+        const roiCtx = document.getElementById('roiChart');
+        if (roiCtx) {
+            roiChart = new Chart(roiCtx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Annualized ROI (%)',
+                        data: [],
+                        backgroundColor: 'rgba(96, 165, 250, 0.8)',
+                        borderColor: '#60a5fa',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        const riskReturnCtx = document.getElementById('riskReturnChart');
+        if (riskReturnCtx) {
+            riskReturnChart = new Chart(riskReturnCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Risk vs Return',
+                        data: [],
+                        backgroundColor: 'rgba(96, 165, 250, 0.6)',
+                        borderColor: '#60a5fa',
+                        borderWidth: 1,
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Risk Score'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Annualized ROI (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    // Load ROI analysis
+    async function loadROIAnalysis() {
+        const btn = document.getElementById('btnRefreshROI');
+        const pdfBtn = document.getElementById('btnExportPDF');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Loading...';
+        pdfBtn.disabled = true;
+        try {
+            const response = await fetch('/api/roi-analysis', {method: 'POST'});
+            const data = await response.json();
+            
+            if (data.result && data.result.portfolio_summary) {
+                displayPortfolioSummary(data.result.portfolio_summary);
+                displayInvestmentTable(data.result.investment_analysis);
+                updateCharts(data.result.investment_analysis);
+                displayPerformanceMetrics(data.result.investment_analysis);
+                displayInsights(data.result);
+                renderExplainability(data.result.investment_analysis);
+                displayRiskMetrics(data.result.investment_analysis); // Call new function
+                
+                // Store data for PDF export
+                window.currentROIData = data.result;
+                pdfBtn.disabled = false;
+            }
+        } catch (error) {
+            console.error('Error loading ROI analysis:', error);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-sync-alt"></i> Refresh Analysis';
+        }
+    }
+
+    // Export PDF memo
+    async function exportPDFMemo() {
+        if (!window.currentROIData) {
+            alert('Please load ROI analysis first');
+            return;
+        }
+
+        const btn = document.getElementById('btnExportPDF');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Generating PDF...';
+
+        try {
+            const response = await fetch('/api/export-investment-memo', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    investments: window.currentROIData.investment_analysis,
+                    portfolio_summary: window.currentROIData.portfolio_summary
+                })
+            });
+
+            const result = await response.json();
+            
+            if (result.success) {
+                // Convert base64 to blob and download
+                const pdfBlob = new Blob([Uint8Array.from(atob(result.pdf_data), c => c.charCodeAt(0))], {
+                    type: 'application/pdf'
+                });
+                
+                const url = window.URL.createObjectURL(pdfBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = result.filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(url);
+                
+                // Show success message
+                const toast = document.createElement('div');
+                toast.className = 'alert alert-success alert-dismissible fade show position-fixed';
+                toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+                toast.innerHTML = `
+                    <i class="fa-solid fa-check-circle me-2"></i>
+                    PDF memo exported successfully!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(toast);
+                
+                // Auto-remove after 3 seconds
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 3000);
+            } else {
+                throw new Error(result.error || 'Failed to generate PDF');
+            }
+        } catch (error) {
+            console.error('Error exporting PDF:', error);
+            alert('Failed to export PDF: ' + error.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Export PDF Memo';
+        }
+    }
+
+    // Display enhanced risk metrics
+    function displayRiskMetrics(investments) {
+        const tbody = document.getElementById('riskMetricsTable').getElementsByTagName('tbody')[0];
+        tbody.innerHTML = '';
+        
+        investments.forEach(investment => {
+            const row = document.createElement('tr');
+            const metrics = investment.metrics;
+            
+            row.innerHTML = `
+                <td><strong>${investment.symbol}</strong></td>
+                <td>${metrics.beta ? metrics.beta.toFixed(2) : 'N/A'}</td>
+                <td>${metrics.value_at_risk_95 ? (metrics.value_at_risk_95 * 100).toFixed(2) + '%' : 'N/A'}</td>
+                <td>${metrics.sortino_ratio ? metrics.sortino_ratio.toFixed(2) : 'N/A'}</td>
+                <td>${metrics.calmar_ratio ? metrics.calmar_ratio.toFixed(2) : 'N/A'}</td>
+                <td class="${metrics.jensen_alpha && metrics.jensen_alpha >= 0 ? 'text-success' : 'text-danger'}">
+                    ${metrics.jensen_alpha ? (metrics.jensen_alpha * 100).toFixed(2) + '%' : 'N/A'}
+                </td>
+                <td>${metrics.correlation_with_market ? metrics.correlation_with_market.toFixed(2) : 'N/A'}</td>
+                <td>${metrics.systematic_risk ? (metrics.systematic_risk * 100).toFixed(1) + '%' : 'N/A'}</td>
+                <td>${metrics.unsystematic_risk ? (metrics.unsystematic_risk * 100).toFixed(1) + '%' : 'N/A'}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    // Display portfolio summary
+    function displayPortfolioSummary(summary) {
+        document.getElementById('totalValue').textContent = '$' + summary.total_current_value.toLocaleString();
+        document.getElementById('totalReturn').textContent = (summary.portfolio_return * 100).toFixed(1) + '%';
+        
+        document.getElementById('avgRisk').textContent = Math.round(summary.average_risk_score);
+        
+        document.getElementById('buyCount').textContent = summary.recommendation_breakdown.buy;
+    }
+
+    // Display investment table
+    function displayInvestmentTable(investments) {
+        const tbody = document.getElementById('investmentTable');
+        tbody.innerHTML = '';
+        
+        investments.forEach(investment => {
+            const row = document.createElement('tr');
+            const metrics = investment.metrics;
+            
+            row.innerHTML = `
+                <td><strong>${investment.symbol}</strong></td>
+                <td>$${metrics.current_price.toFixed(2)}</td>
+                <td class="${metrics.total_return >= 0 ? 'text-success' : 'text-danger'}">
+                    ${(metrics.total_return * 100).toFixed(1)}%
+                </td>
+                <td class="${metrics.annualized_roi >= 0 ? 'text-success' : 'text-danger'}">
+                    ${(metrics.annualized_roi * 100).toFixed(1)}%
+                </td>
+                <td>${metrics.sharpe_ratio.toFixed(2)}</td>
+                <td>
+                    <span class="badge ${getRiskBadgeClass(metrics.risk_score)}">
+                        ${Math.round(metrics.risk_score)}
+                    </span>
+                </td>
+                <td>
+                    <span class="badge ${getRecommendationBadgeClass(metrics.recommendation)}">
+                        ${metrics.recommendation}
+                    </span>
+                </td>
+                <td>${(metrics.confidence * 100).toFixed(0)}%</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    // Update charts
+    function updateCharts(investments) {
+        if (roiChart) {
+            roiChart.data.labels = investments.map(i => i.symbol);
+            roiChart.data.datasets[0].data = investments.map(i => i.metrics.annualized_roi * 100);
+            roiChart.update();
+        }
+        
+        if (riskReturnChart) {
+            riskReturnChart.data.datasets[0].data = investments.map(i => ({
+                x: i.metrics.risk_score,
+                y: i.metrics.annualized_roi * 100
+            }));
+            riskReturnChart.update();
+        }
+    }
+
+    // Display performance metrics
+    function displayPerformanceMetrics(investments) {
+        const container = document.getElementById('performanceMetrics');
+        container.innerHTML = '';
+        
+        // Top performers
+        const topPerformers = investments
+            .sort((a, b) => b.metrics.annualized_roi - a.metrics.annualized_roi)
+            .slice(0, 3);
+        
+        topPerformers.forEach((investment, index) => {
+            const card = document.createElement('div');
+            card.className = 'col-md-4';
+            card.innerHTML = `
+                <div class="metric-card">
+                    <div class="icon bg-success"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="metric-value">${(investment.metrics.annualized_roi * 100).toFixed(1)}%</div>
+                    <div class="metric-label">${investment.symbol}</div>
+                    <div class="metric-trend text-success">#${index + 1} Performer</div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Display insights
+    function displayInsights(data) {
+        const container = document.getElementById('investmentInsights');
+        container.innerHTML = '';
+        
+        const insights = [
+            {
+                title: 'Portfolio Performance',
+                content: `Overall portfolio return: ${(data.portfolio_summary.portfolio_return * 100).toFixed(1)}%`,
+                icon: 'fa-chart-line',
+                color: 'text-success'
+            },
+            {
+                title: 'Risk Assessment',
+                content: `Average risk score: ${Math.round(data.portfolio_summary.average_risk_score)} (${getRiskLevel(data.portfolio_summary.average_risk_score)})`,
+                icon: 'fa-shield-alt',
+                color: 'text-warning'
+            },
+            {
+                title: 'Recommendations',
+                content: `${data.portfolio_summary.recommendation_breakdown.buy} Buy, ${data.portfolio_summary.recommendation_breakdown.hold} Hold, ${data.portfolio_summary.recommendation_breakdown.sell} Sell`,
+                icon: 'fa-lightbulb',
+                color: 'text-info'
+            }
+        ];
+        
+        insights.forEach(insight => {
+            const item = document.createElement('div');
+            item.className = 'insight-item';
+            item.innerHTML = `
+                <div class="d-flex align-items-start">
+                    <i class="fa-solid ${insight.icon} ${insight.color} me-2 mt-1"></i>
+                    <div>
+                        <strong>${insight.title}</strong>
+                        <div class="small text-muted mt-1">${insight.content}</div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    // Render explainability: thesis, rationale weights, counterfactuals
+    function renderExplainability(investments) {
+        const container = document.getElementById('explainabilityContainer');
+        container.innerHTML = '';
+
+        // Take top 3 by confidence for display
+        const top = [...investments].sort((a,b) => b.metrics.confidence - a.metrics.confidence).slice(0, 3);
+
+        top.forEach(inv => {
+            const exp = inv.explainability || {};
+            const thesis = exp.thesis || { bull_points: [], bear_points: [], news: {} };
+            const rationale = exp.rationale || { metric_weights: {}, metric_values: {}, decision: inv.metrics.recommendation };
+            const counter = exp.counterfactuals || [];
+
+            const col = document.createElement('div');
+            col.className = 'col-lg-4';
+            col.innerHTML = `
+                <div class="metric-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="icon bg-primary"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <span class="badge ${getRecommendationBadgeClass(inv.metrics.recommendation)}">${inv.metrics.recommendation}</span>
+                    </div>
+                    <div class="mt-2"><strong>${inv.symbol}</strong></div>
+                    <div class="small text-muted">News sentiment: ${(thesis.news.sentiment || 'neutral')} (${Math.round((thesis.news.confidence||0)*100)}%)</div>
+
+                    <div class="mt-3">
+                        <div class="small text-white-50">Bull thesis</div>
+                        <ul class="small mb-2">${thesis.bull_points.slice(0,3).map(p=>`<li>${p}</li>`).join('')}</ul>
+                        <div class="small text-white-50">Bear thesis</div>
+                        <ul class="small mb-2">${thesis.bear_points.slice(0,3).map(p=>`<li>${p}</li>`).join('')}</ul>
+                    </div>
+
+                    <div class="mt-2" data-role="weights" style="display:none">
+                        <div class="small text-white-50">Decision rationale (weights)</div>
+                        ${Object.entries(rationale.metric_weights).map(([k,v])=>`
+                            <div class="d-flex justify-content-between small">
+                                <span>${k.replaceAll('_',' ')}</span><span>${(v*100).toFixed(0)}%</span>
+                            </div>
+                            <div class="progress" style="height:6px"><div class="progress-bar bg-info" style="width:${(v*100).toFixed(0)}%"></div></div>
+                        `).join('')}
+                    </div>
+
+                    <div class="mt-3">
+                        <div class="small text-white-50">Counterfactuals</div>
+                        ${counter.length ? `<ul class="small mb-0">${counter.slice(0,3).map(c=>`<li>${c.description}</li>`).join('')}</ul>` : `<div class="small text-muted">No changes needed for BUY</div>`}
+                    </div>
+                </div>
+            `;
+            container.appendChild(col);
+        });
+
+        // Toggle weights visibility
+        const toggle = document.getElementById('btnToggleWeights');
+        if (toggle) {
+            toggle.onclick = () => {
+                document.querySelectorAll('[data-role="weights"]').forEach(el => {
+                    el.style.display = (el.style.display === 'none') ? '' : 'none';
+                });
+            };
+        }
+    }
+
+    // Helper functions
+    function getRiskLevel(score) {
+        if (score < 30) return 'Low';
+        if (score < 60) return 'Medium';
+        return 'High';
+    }
+
+    function getRiskBadgeClass(score) {
+        if (score < 30) return 'bg-success';
+        if (score < 60) return 'bg-warning';
+        return 'bg-danger';
+    }
+
+    function getRecommendationBadgeClass(recommendation) {
+        if (recommendation.includes('BUY')) return 'bg-success';
+        if (recommendation.includes('HOLD')) return 'bg-warning';
+        if (recommendation.includes('SELL')) return 'bg-danger';
+        return 'bg-secondary';
+    }
+
+    function getRecommendationTrend(breakdown) {
+        const total = breakdown.buy + breakdown.hold + breakdown.sell;
+        const buyRatio = breakdown.buy / total;
+        
+        if (buyRatio > 0.6) return 'Strong Buy';
+        if (buyRatio > 0.4) return 'Moderate Buy';
+        if (buyRatio > 0.2) return 'Neutral';
+        return 'Weak';
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeCharts();
+        loadROIAnalysis();
+        
+        // Refresh ROI analysis
+        document.getElementById('btnRefreshROI').addEventListener('click', loadROIAnalysis);
+
+        // Export PDF memo
+        document.getElementById('btnExportPDF').addEventListener('click', exportPDFMemo);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,6 @@
+agent,insight,confidence,sentiment_avg,sentiment_records
+Risk Analyzer Agent,Volatility moderate; recommend phased budget increases with stop-loss triggers.,0.78,,
+Market Forecast Agent,Demand expected to rise 5-8% next quarter; monitor seasonal uplift.,0.72,,
+Finance Optimization Agent,Allocate +10% to high-ROI channels; reassign underperforming spend to experiments.,0.81,,
+Sustainability ROI Agent,Green packaging increases LTV in eco segments; pilot in two regions.,0.69,,
+LLM + External Knowledge ROI Agent,Sentiment trends and market cues favor a conservative scale-up; monitor signals weekly. Ingested 6 rows of external data. Average sentiment=0.191 from 5 records.,0.76,0.19149999999999998,5

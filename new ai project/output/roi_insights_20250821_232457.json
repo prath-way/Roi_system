@@ -1,0 +1,29 @@
+[
+  {
+    "agent": "Risk Analyzer Agent",
+    "insight": "Volatility moderate; recommend phased budget increases with stop-loss triggers.",
+    "confidence": 0.78
+  },
+  {
+    "agent": "Market Forecast Agent",
+    "insight": "Demand expected to rise 5-8% next quarter; monitor seasonal uplift.",
+    "confidence": 0.72
+  },
+  {
+    "agent": "Finance Optimization Agent",
+    "insight": "Allocate +10% to high-ROI channels; reassign underperforming spend to experiments.",
+    "confidence": 0.81
+  },
+  {
+    "agent": "Sustainability ROI Agent",
+    "insight": "Green packaging increases LTV in eco segments; pilot in two regions.",
+    "confidence": 0.69
+  },
+  {
+    "agent": "LLM + External Knowledge ROI Agent",
+    "insight": "Sentiment trends and market cues favor a conservative scale-up; monitor signals weekly. Ingested 6 rows of external data. Average sentiment=0.191 from 5 records.",
+    "confidence": 0.76,
+    "sentiment_avg": 0.19149999999999998,
+    "sentiment_records": 5
+  }
+]

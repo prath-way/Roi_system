@@ -1,0 +1,1116 @@
+[
+  {
+    "agent": "Risk Analyzer Agent",
+    "insight": "Volatility moderate; recommend phased budget increases with stop-loss triggers.",
+    "confidence": 0.78
+  },
+  {
+    "agent": "Market Forecast Agent",
+    "insight": "Demand expected to rise 5-8% next quarter; monitor seasonal uplift.",
+    "confidence": 0.72
+  },
+  {
+    "agent": "Finance Optimization Agent",
+    "insight": "Allocate +10% to high-ROI channels; reassign underperforming spend to experiments.",
+    "confidence": 0.81
+  },
+  {
+    "agent": "Sustainability ROI Agent",
+    "insight": "Green packaging increases LTV in eco segments; pilot in two regions.",
+    "confidence": 0.69
+  },
+  {
+    "agent": "LLM + External Knowledge ROI Agent",
+    "insight": "Sentiment trends and market cues favor a conservative scale-up; monitor signals weekly. Ingested 6 rows of external data. Average sentiment=0.191 from 5 records.",
+    "confidence": 0.76,
+    "sentiment_avg": 0.19149999999999998,
+    "sentiment_records": 5
+  },
+  {
+    "agent": "Self-Learning ROI Agent",
+    "insight": "Model retrained 1 times. Predicted ROI: 50.0%. Recent accuracy: -84.0%. Recommend aggressive investment strategy.",
+    "confidence": 0.5,
+    "predicted_roi": 0.5,
+    "training_cycles": 1,
+    "model_accuracy": -0.839821346682832,
+    "last_trained": "2025-08-22T16:01:24.466709"
+  },
+  {
+    "agent": "Auto-Budget Allocator Agent",
+    "insight": "Optimized budget allocation completed. Total expected ROI: 26.7%. Digital Marketing: 216k, Product Dev: 319k, Sales Ops: 283k, R&D: 183k. Using genetic algorithm optimization.",
+    "confidence": 0.95,
+    "allocations": [
+      215555.4747844416,
+      318506.7370571775,
+      282526.89767818723,
+      183410.8904801936
+    ],
+    "project_names": [
+      "Digital Marketing",
+      "Product Development",
+      "Sales Operations",
+      "R&D Innovation"
+    ],
+    "total_roi": 266806.48002512235,
+    "avg_roi": 0.26680648002512236,
+    "optimization_method": "genetic_algorithm",
+    "allocation_history_count": 1
+  },
+  {
+    "agent": "XAI ROI Attribution Agent",
+    "insight": "ROI Attribution Analysis: Current ROI is 21.0%. Top drivers: brand_awareness (positive, 0.019), conversion_rate (positive, 0.014), seasonal_factor (positive, 0.010). ",
+    "confidence": 0.5,
+    "current_roi": 0.21004751185566117,
+    "target_roi": 0.2,
+    "top_features": [
+      {
+        "name": "brand_awareness",
+        "importance": 0.019058276436246194,
+        "direction": "positive",
+        "description": "Brand awareness impact"
+      },
+      {
+        "name": "conversion_rate",
+        "importance": 0.01429094254224932,
+        "direction": "positive",
+        "description": "Lead conversion rate impact"
+      },
+      {
+        "name": "seasonal_factor",
+        "importance": 0.010493678321786071,
+        "direction": "positive",
+        "description": "Seasonal factor impact"
+      }
+    ],
+    "counterfactual_recommendations": [],
+    "explanation_methods": [
+      "SHAP",
+      "LIME",
+      "Counterfactual"
+    ],
+    "total_features_analyzed": 10,
+    "explanation_history_count": 1
+  },
+  {
+    "agent": "ROI Calculator & Investment Analyzer",
+    "insight": "Analyzed 10 investments with 41.8% portfolio return. Recommendations: 8 Buy, 2 Hold, 0 Sell. Top performers: NFLX(146.3%), NVDA(107.0%), GOOGL(101.0%) Low risk portfolio",
+    "confidence": 0.765,
+    "portfolio_summary": {
+      "total_investments": 10,
+      "portfolio_return": 0.41794511971253306,
+      "total_initial_value": 10000.0,
+      "total_current_value": 14179.45119712533,
+      "average_risk_score": 27.96898745508105,
+      "recommendation_breakdown": {
+        "buy": 8,
+        "hold": 2,
+        "sell": 0
+      }
+    },
+    "investment_analysis": [
+      {
+        "symbol": "AAPL",
+        "metrics": {
+          "current_price": 227.3350067138672,
+          "total_return": 0.0328245244808556,
+          "annualized_roi": 0.0480865850370531,
+          "sharpe_ratio": 0.13641405961400674,
+          "risk_score": 34.96737074767936,
+          "recommendation": "HOLD",
+          "confidence": 0.6,
+          "risk_level": "MEDIUM",
+          "beta": 1.2500000000000007,
+          "value_at_risk_95": 0.03145851727226509,
+          "value_at_risk_99": 0.0498181869858326,
+          "conditional_var": 0.04541066284384275,
+          "downside_deviation": 0.014987780389626306,
+          "sortino_ratio": 2.9484971961966537,
+          "calmar_ratio": 0.25181599514052033,
+          "information_ratio": -57.73355713267645,
+          "treynor_ratio": 0.03535314276481946,
+          "jensen_alpha": -0.3050000000000003,
+          "correlation_with_market": 1.0000000000000002,
+          "correlation_with_sector": 0.9000000000000002,
+          "r_squared": 1.0000000000000004,
+          "tracking_error": 0.06466042747182946,
+          "active_share": 0.7,
+          "systematic_risk": 0.18750000000000008,
+          "unsystematic_risk": 0.2641738030423312,
+          "total_risk": 0.3239506879354455,
+          "max_drawdown": 0.33433709566004016,
+          "volatility": 0.3239506879354455
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.022093140368270696,
+              "sharpe_ratio": 0.06267475565036702,
+              "inverse_risk": 0.2987891540815636,
+              "inverse_drawdown": 0.30583548347634437,
+              "inverse_volatility": 0.31060746642345416,
+              "market_outperformance": 0.0
+            },
+            "metric_values": {
+              "annualized_roi": 0.0480865850370531,
+              "sharpe_ratio": 0.13641405961400674,
+              "risk_score": 34.96737074767936,
+              "max_drawdown": 0.33433709566004016,
+              "volatility": 0.3239506879354455,
+              "beta": 1.2500000000000007,
+              "sortino_ratio": 2.9484971961966537,
+              "jensen_alpha": -0.3050000000000003
+            },
+            "decision": "HOLD"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": [
+            {
+              "metric": "annualized_roi",
+              "current": 0.0480865850370531,
+              "target": 0.12,
+              "delta": 0.0719134149629469,
+              "description": "Increase annualized ROI to ≥ 12%"
+            },
+            {
+              "metric": "sharpe_ratio",
+              "current": 0.13641405961400674,
+              "target": 0.5,
+              "delta": 0.36358594038599323,
+              "description": "Improve Sharpe to ≥ 0.50"
+            }
+          ]
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1032.8245244808556,
+          "gain_loss": 32.824524480855644
+        }
+      },
+      {
+        "symbol": "GOOGL",
+        "metrics": {
+          "current_price": 240.27999877929688,
+          "total_return": 0.6163056159034638,
+          "annualized_roi": 1.0101633853208662,
+          "sharpe_ratio": 1.5484781965655756,
+          "risk_score": 24.74572139677035,
+          "recommendation": "STRONG BUY",
+          "confidence": 0.9,
+          "risk_level": "LOW",
+          "beta": 1.2499999999999998,
+          "value_at_risk_95": 0.032246717159517685,
+          "value_at_risk_99": 0.04875495188788477,
+          "conditional_var": 0.04464201554228085,
+          "downside_deviation": 0.013500261037685967,
+          "sortino_ratio": 36.67836157850049,
+          "calmar_ratio": 1.7906590129951254,
+          "information_ratio": -36.0546502322223,
+          "treynor_ratio": 0.39613396459551065,
+          "jensen_alpha": -0.30500000000000005,
+          "correlation_with_market": 0.9999999999999997,
+          "correlation_with_sector": 0.8999999999999997,
+          "r_squared": 0.9999999999999993,
+          "tracking_error": 0.06382732796734279,
+          "active_share": 0.7,
+          "systematic_risk": 0.18749999999999997,
+          "unsystematic_risk": 0.2590385565536415,
+          "total_risk": 0.31977683434137955,
+          "max_drawdown": 0.2988662005778791,
+          "volatility": 0.31977683434137955
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.18094515764122152,
+              "sharpe_ratio": 0.277370607025668,
+              "inverse_risk": 0.13479895928629948,
+              "inverse_drawdown": 0.12559034281739143,
+              "inverse_volatility": 0.1218447329708094,
+              "market_outperformance": 0.15945020025861
+            },
+            "metric_values": {
+              "annualized_roi": 1.0101633853208662,
+              "sharpe_ratio": 1.5484781965655756,
+              "risk_score": 24.74572139677035,
+              "max_drawdown": 0.2988662005778791,
+              "volatility": 0.31977683434137955,
+              "beta": 1.2499999999999998,
+              "sortino_ratio": 36.67836157850049,
+              "jensen_alpha": -0.30500000000000005
+            },
+            "decision": "STRONG BUY"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": []
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1616.3056159034638,
+          "gain_loss": 616.3056159034638
+        }
+      },
+      {
+        "symbol": "MSFT",
+        "metrics": {
+          "current_price": 499.7149963378906,
+          "total_return": 0.2064581883404583,
+          "annualized_roi": 0.3138137019791498,
+          "sharpe_ratio": 0.7244150647741793,
+          "risk_score": 21.463843081800217,
+          "recommendation": "BUY",
+          "confidence": 0.75,
+          "risk_level": "LOW-MEDIUM",
+          "beta": 1.25,
+          "value_at_risk_95": 0.02233322245917928,
+          "value_at_risk_99": 0.03756101115080872,
+          "conditional_var": 0.03399739449436929,
+          "downside_deviation": 0.010719748900129831,
+          "sortino_ratio": 16.75103962162076,
+          "calmar_ratio": 0.9988427939760018,
+          "information_ratio": -66.7645367761719,
+          "treynor_ratio": 0.14365355084792028,
+          "jensen_alpha": -0.3049999999999996,
+          "correlation_with_market": 1.0,
+          "correlation_with_sector": 0.9,
+          "r_squared": 1.0,
+          "tracking_error": 0.049476454464595906,
+          "active_share": 0.7,
+          "systematic_risk": 0.1875,
+          "unsystematic_risk": 0.1621342459646913,
+          "total_risk": 0.24787852612628433,
+          "max_drawdown": 0.21982131711226588,
+          "volatility": 0.24787852612628433
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.08840559234480092,
+              "sharpe_ratio": 0.20407758648191118,
+              "inverse_risk": 0.22124704654543703,
+              "inverse_drawdown": 0.21978695691260586,
+              "inverse_volatility": 0.21188285914127591,
+              "market_outperformance": 0.054599958573969064
+            },
+            "metric_values": {
+              "annualized_roi": 0.3138137019791498,
+              "sharpe_ratio": 0.7244150647741793,
+              "risk_score": 21.463843081800217,
+              "max_drawdown": 0.21982131711226588,
+              "volatility": 0.24787852612628433,
+              "beta": 1.25,
+              "sortino_ratio": 16.75103962162076,
+              "jensen_alpha": -0.3049999999999996
+            },
+            "decision": "BUY"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": []
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1206.4581883404583,
+          "gain_loss": 206.45818834045826
+        }
+      },
+      {
+        "symbol": "TSLA",
+        "metrics": {
+          "current_price": 354.7049865722656,
+          "total_return": 0.5683114004683626,
+          "annualized_roi": 0.9239526509069962,
+          "sharpe_ratio": 0.9312262470557504,
+          "risk_score": 50.3762556523318,
+          "recommendation": "HOLD",
+          "confidence": 0.6,
+          "risk_level": "MEDIUM",
+          "beta": 1.2500000000000004,
+          "value_at_risk_95": 0.05771559508909462,
+          "value_at_risk_99": 0.10419786826814684,
+          "conditional_var": 0.08627302217332564,
+          "downside_deviation": 0.026270758379009666,
+          "sortino_ratio": 24.974580927417012,
+          "calmar_ratio": 1.2946942726770674,
+          "information_ratio": -12.730814049835125,
+          "treynor_ratio": 0.5248809449289562,
+          "jensen_alpha": -0.30499999999999994,
+          "correlation_with_market": 1.0000000000000002,
+          "correlation_with_sector": 0.9000000000000002,
+          "r_squared": 1.0000000000000004,
+          "tracking_error": 0.14062912552900275,
+          "active_share": 0.7,
+          "systematic_risk": 0.18750000000000006,
+          "unsystematic_risk": 0.6791488210701279,
+          "total_risk": 0.7045561518863805,
+          "max_drawdown": 0.5376568011858521,
+          "volatility": 0.7045561518863805
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.23611444103782017,
+              "sharpe_ratio": 0.23797319547432952,
+              "inverse_risk": 0.12681258771595613,
+              "inverse_drawdown": 0.11815097434752507,
+              "inverse_volatility": 0.07550014493375992,
+              "market_outperformance": 0.20544865649060914
+            },
+            "metric_values": {
+              "annualized_roi": 0.9239526509069962,
+              "sharpe_ratio": 0.9312262470557504,
+              "risk_score": 50.3762556523318,
+              "max_drawdown": 0.5376568011858521,
+              "volatility": 0.7045561518863805,
+              "beta": 1.2500000000000004,
+              "sortino_ratio": 24.974580927417012,
+              "jensen_alpha": -0.30499999999999994
+            },
+            "decision": "HOLD"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": [
+            {
+              "metric": "risk_score",
+              "current": 50.3762556523318,
+              "target": 50,
+              "delta": 0.3762556523317997,
+              "description": "Reduce risk score to ≤ 50"
+            }
+          ]
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1568.3114004683625,
+          "gain_loss": 568.3114004683625
+        }
+      },
+      {
+        "symbol": "AMZN",
+        "metrics": {
+          "current_price": 232.52000427246094,
+          "total_return": 0.295015317852341,
+          "annualized_roi": 0.4563584794089439,
+          "sharpe_ratio": 0.8235134309392476,
+          "risk_score": 27.55887809079716,
+          "recommendation": "BUY",
+          "confidence": 0.75,
+          "risk_level": "LOW-MEDIUM",
+          "beta": 1.25,
+          "value_at_risk_95": 0.030614935516867666,
+          "value_at_risk_99": 0.05170070417193325,
+          "conditional_var": 0.04632000787076599,
+          "downside_deviation": 0.014391885414751147,
+          "sortino_ratio": 19.230949854667003,
+          "calmar_ratio": 1.0259200574055038,
+          "information_ratio": -44.64169098873196,
+          "treynor_ratio": 0.22141570138015418,
+          "jensen_alpha": -0.3050000000000004,
+          "correlation_with_market": 0.9999999999999997,
+          "correlation_with_sector": 0.8999999999999997,
+          "r_squared": 0.9999999999999993,
+          "tracking_error": 0.06708221686381016,
+          "active_share": 0.7,
+          "systematic_risk": 0.1875,
+          "unsystematic_risk": 0.2789196212253622,
+          "total_risk": 0.3360839256859803,
+          "max_drawdown": 0.3087663843187606,
+          "volatility": 0.3360839256859803
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.12348058710772854,
+              "sharpe_ratio": 0.22282465765768178,
+              "inverse_risk": 0.19600977450175092,
+              "inverse_drawdown": 0.18703264329275576,
+              "inverse_volatility": 0.17964111623987236,
+              "market_outperformance": 0.09101122120021074
+            },
+            "metric_values": {
+              "annualized_roi": 0.4563584794089439,
+              "sharpe_ratio": 0.8235134309392476,
+              "risk_score": 27.55887809079716,
+              "max_drawdown": 0.3087663843187606,
+              "volatility": 0.3360839256859803,
+              "beta": 1.25,
+              "sortino_ratio": 19.230949854667003,
+              "jensen_alpha": -0.3050000000000004
+            },
+            "decision": "BUY"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": []
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1295.015317852341,
+          "gain_loss": 295.015317852341
+        }
+      },
+      {
+        "symbol": "SPY",
+        "metrics": {
+          "current_price": 652.60498046875,
+          "total_return": 0.18917073306363041,
+          "annualized_roi": 0.2865269086909874,
+          "sharpe_ratio": 0.785310613301988,
+          "risk_score": 17.566237627772587,
+          "recommendation": "BUY",
+          "confidence": 0.75,
+          "risk_level": "LOW-MEDIUM",
+          "beta": 1.25,
+          "value_at_risk_95": 0.01685078965298344,
+          "value_at_risk_99": 0.04381899719533319,
+          "conditional_var": 0.02792922497817733,
+          "downside_deviation": 0.009645718848043787,
+          "sortino_ratio": 15.916278456386566,
+          "calmar_ratio": 1.0186058405176248,
+          "information_ratio": -86.7734867193997,
+          "treynor_ratio": 0.12281915767798494,
+          "jensen_alpha": -0.30500000000000016,
+          "correlation_with_market": 1.0000000000000002,
+          "correlation_with_sector": 0.9000000000000002,
+          "r_squared": 1.0000000000000004,
+          "tracking_error": 0.0390206343692538,
+          "active_share": 0.7,
+          "systematic_risk": 0.1875,
+          "unsystematic_risk": 0.05533416797110983,
+          "total_risk": 0.19549455272476263,
+          "max_drawdown": 0.18998904129504907,
+          "volatility": 0.19549455272476263
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.07791946869016789,
+              "sharpe_ratio": 0.21356104396894132,
+              "inverse_risk": 0.22417423185557697,
+              "inverse_drawdown": 0.22027817151223317,
+              "inverse_volatility": 0.2187809769645002,
+              "market_outperformance": 0.04528610700858054
+            },
+            "metric_values": {
+              "annualized_roi": 0.2865269086909874,
+              "sharpe_ratio": 0.785310613301988,
+              "risk_score": 17.566237627772587,
+              "max_drawdown": 0.18998904129504907,
+              "volatility": 0.19549455272476263,
+              "beta": 1.25,
+              "sortino_ratio": 15.916278456386566,
+              "jensen_alpha": -0.30500000000000016
+            },
+            "decision": "BUY"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": []
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1189.1707330636305,
+          "gain_loss": 189.17073306363045
+        }
+      },
+      {
+        "symbol": "QQQ",
+        "metrics": {
+          "current_price": 582.0900268554688,
+          "total_return": 0.2691100645529344,
+          "annualized_roi": 0.4141873011067234,
+          "sharpe_ratio": 0.9636948806487501,
+          "risk_score": 18.97370534587368,
+          "recommendation": "BUY",
+          "confidence": 0.75,
+          "risk_level": "LOW-MEDIUM",
+          "beta": 1.2499999999999993,
+          "value_at_risk_95": 0.023825896044779353,
+          "value_at_risk_99": 0.04253220455840934,
+          "conditional_var": 0.03443845693592335,
+          "downside_deviation": 0.011359094933593154,
+          "sortino_ratio": 20.058776452665473,
+          "calmar_ratio": 1.170501916071667,
+          "information_ratio": -66.74819423180732,
+          "treynor_ratio": 0.18227963678204015,
+          "jensen_alpha": -0.30499999999999994,
+          "correlation_with_market": 0.9999999999999999,
+          "correlation_with_sector": 0.8999999999999999,
+          "r_squared": 0.9999999999999998,
+          "tracking_error": 0.04719198884189172,
+          "active_share": 0.7,
+          "systematic_risk": 0.1874999999999999,
+          "unsystematic_risk": 0.1440293305670244,
+          "total_risk": 0.23643328459331853,
+          "max_drawdown": 0.22883306921571095,
+          "volatility": 0.23643328459331853
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.1031069176638907,
+              "sharpe_ratio": 0.23990018150402123,
+              "inverse_risk": 0.20170515776775308,
+              "inverse_drawdown": 0.19197267763890954,
+              "inverse_volatility": 0.19008069597005364,
+              "market_outperformance": 0.0732343694553719
+            },
+            "metric_values": {
+              "annualized_roi": 0.4141873011067234,
+              "sharpe_ratio": 0.9636948806487501,
+              "risk_score": 18.97370534587368,
+              "max_drawdown": 0.22883306921571095,
+              "volatility": 0.23643328459331853,
+              "beta": 1.2499999999999993,
+              "sortino_ratio": 20.058776452665473,
+              "jensen_alpha": -0.30499999999999994
+            },
+            "decision": "BUY"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": []
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1269.1100645529345,
+          "gain_loss": 269.11006455293455
+        }
+      },
+      {
+        "symbol": "NVDA",
+        "metrics": {
+          "current_price": 178.30499267578125,
+          "total_return": 0.6494449139004113,
+          "annualized_roi": 1.0703750027426011,
+          "sharpe_ratio": 1.1746279819468226,
+          "risk_score": 34.9087055326803,
+          "recommendation": "BUY",
+          "confidence": 0.75,
+          "risk_level": "LOW-MEDIUM",
+          "beta": 1.2499999999999996,
+          "value_at_risk_95": 0.04686029461496398,
+          "value_at_risk_99": 0.08478060143898472,
+          "conditional_var": 0.07250764226355669,
+          "downside_deviation": 0.02372265526400998,
+          "sortino_ratio": 24.948112425295033,
+          "calmar_ratio": 1.712902360319672,
+          "information_ratio": -19.83094284183561,
+          "treynor_ratio": 0.47346837644243056,
+          "jensen_alpha": -0.3049999999999997,
+          "correlation_with_market": 0.9999999999999996,
+          "correlation_with_sector": 0.8999999999999996,
+          "r_squared": 0.9999999999999991,
+          "tracking_error": 0.10056811563245284,
+          "active_share": 0.7,
+          "systematic_risk": 0.18749999999999992,
+          "unsystematic_risk": 0.4676621146302123,
+          "total_risk": 0.5038492864541954,
+          "max_drawdown": 0.368868351862812,
+          "volatility": 0.5038492864541954
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.2152124719021342,
+              "sharpe_ratio": 0.2361738558098428,
+              "inverse_risk": 0.1308743042926823,
+              "inverse_drawdown": 0.12689702370033334,
+              "inverse_volatility": 0.09975739458096983,
+              "market_outperformance": 0.19108494971403756
+            },
+            "metric_values": {
+              "annualized_roi": 1.0703750027426011,
+              "sharpe_ratio": 1.1746279819468226,
+              "risk_score": 34.9087055326803,
+              "max_drawdown": 0.368868351862812,
+              "volatility": 0.5038492864541954,
+              "beta": 1.2499999999999996,
+              "sortino_ratio": 24.948112425295033,
+              "jensen_alpha": -0.3049999999999997
+            },
+            "decision": "BUY"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": []
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1649.4449139004112,
+          "gain_loss": 649.4449139004112
+        }
+      },
+      {
+        "symbol": "META",
+        "metrics": {
+          "current_price": 754.3300170898438,
+          "total_return": 0.49434419128902984,
+          "annualized_roi": 0.7934249248103262,
+          "sharpe_ratio": 1.1772882747823654,
+          "risk_score": 28.321481177659088,
+          "recommendation": "STRONG BUY",
+          "confidence": 0.9,
+          "risk_level": "LOW",
+          "beta": 1.250000000000001,
+          "value_at_risk_95": 0.03354073334076982,
+          "value_at_risk_99": 0.05058121285474202,
+          "conditional_var": 0.04686887051206772,
+          "downside_deviation": 0.014348471713359985,
+          "sortino_ratio": 30.02557266505062,
+          "calmar_ratio": 1.376293740580669,
+          "information_ratio": -34.30298795490172,
+          "treynor_ratio": 0.34465686404953055,
+          "jensen_alpha": -0.3050000000000008,
+          "correlation_with_market": 1.0000000000000009,
+          "correlation_with_sector": 0.9000000000000008,
+          "r_squared": 1.0000000000000018,
+          "tracking_error": 0.07304219089610951,
+          "active_share": 0.7,
+          "systematic_risk": 0.18750000000000017,
+          "unsystematic_risk": 0.31425857199587126,
+          "total_risk": 0.36594357498511193,
+          "max_drawdown": 0.3420934544563652,
+          "volatility": 0.36594357498511193
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.1705231713222139,
+              "sharpe_ratio": 0.25302322109976416,
+              "inverse_risk": 0.15405173146264,
+              "inverse_drawdown": 0.14139751231858838,
+              "inverse_volatility": 0.13627163580298587,
+              "market_outperformance": 0.1447327279938077
+            },
+            "metric_values": {
+              "annualized_roi": 0.7934249248103262,
+              "sharpe_ratio": 1.1772882747823654,
+              "risk_score": 28.321481177659088,
+              "max_drawdown": 0.3420934544563652,
+              "volatility": 0.36594357498511193,
+              "beta": 1.250000000000001,
+              "sortino_ratio": 30.02557266505062,
+              "jensen_alpha": -0.3050000000000008
+            },
+            "decision": "STRONG BUY"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": []
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1494.3441912890298,
+          "gain_loss": 494.3441912890298
+        }
+      },
+      {
+        "symbol": "NFLX",
+        "metrics": {
+          "current_price": 1251.9000244140625,
+          "total_return": 0.8584662472738409,
+          "annualized_roi": 1.4626360288295936,
+          "sharpe_ratio": 1.9435132804277147,
+          "risk_score": 20.807675897445964,
+          "recommendation": "STRONG BUY",
+          "confidence": 0.9,
+          "risk_level": "LOW",
+          "beta": 1.2499999999999998,
+          "value_at_risk_95": 0.027260964285932256,
+          "value_at_risk_99": 0.05095870368282203,
+          "conditional_var": 0.04174143343872079,
+          "downside_deviation": 0.013724078296281996,
+          "sortino_ratio": 46.544753905901736,
+          "calmar_ratio": 3.544246810462627,
+          "information_ratio": -28.128194987595233,
+          "treynor_ratio": 0.5110270775086183,
+          "jensen_alpha": -0.30499999999999994,
+          "correlation_with_market": 0.9999999999999999,
+          "correlation_with_sector": 0.8999999999999999,
+          "r_squared": 0.9999999999999998,
+          "tracking_error": 0.06560335918285762,
+          "active_share": 0.7,
+          "systematic_risk": 0.18749999999999997,
+          "unsystematic_risk": 0.26994606296353685,
+          "total_risk": 0.32867480419027223,
+          "max_drawdown": 0.1915170932458769,
+          "volatility": 0.32867480419027223
+        },
+        "explainability": {
+          "rationale": {
+            "metric_weights": {
+              "annualized_roi": 0.2083373767413881,
+              "sharpe_ratio": 0.2768333683331781,
+              "inverse_risk": 0.11280127616425695,
+              "inverse_drawdown": 0.11516002929873832,
+              "inverse_volatility": 0.09562333176444145,
+              "market_outperformance": 0.19124461769799705
+            },
+            "metric_values": {
+              "annualized_roi": 1.4626360288295936,
+              "sharpe_ratio": 1.9435132804277147,
+              "risk_score": 20.807675897445964,
+              "max_drawdown": 0.1915170932458769,
+              "volatility": 0.32867480419027223,
+              "beta": 1.2499999999999998,
+              "sortino_ratio": 46.544753905901736,
+              "jensen_alpha": -0.30499999999999994
+            },
+            "decision": "STRONG BUY"
+          },
+          "thesis": {
+            "bull_points": [
+              "Recent news sentiment is positive; momentum tailwind expected.",
+              "Favorable risk-adjusted profile when volatility and drawdowns are controlled.",
+              "Potential market outperformance based on improving ROI trend."
+            ],
+            "bear_points": [
+              "Monitor downside risk from macro shocks impacting drawdowns.",
+              "Reassess if risk score deteriorates or Sharpe falls below 0."
+            ],
+            "news": {
+              "sentiment": "positive",
+              "confidence": 0.9,
+              "positive_count": 5,
+              "negative_count": 0
+            }
+          },
+          "counterfactuals": []
+        },
+        "position": {
+          "initial_value": 1000.0,
+          "current_value": 1858.466247273841,
+          "gain_loss": 858.466247273841
+        }
+      }
+    ],
+    "analysis_timestamp": "2025-09-10T20:54:34.196293"
+  },
+  {
+    "agent": "Real-time Financial Data Agent",
+    "insight": "Tracked 10 symbols with bullish sentiment. Top gainers: AAPL(1.5%), GOOGL(1.5%), MSFT(1.5%) Market trending up with 1.5% average change. Economic indicators: 4 metrics available.",
+    "confidence": 0.9,
+    "market_data": [
+      {
+        "symbol": "AAPL",
+        "price": 147.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "GOOGL",
+        "price": 142.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "MSFT",
+        "price": 109.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "TSLA",
+        "price": 104.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "AMZN",
+        "price": 129.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "SPY",
+        "price": 145.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "QQQ",
+        "price": 141.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "NVDA",
+        "price": 124.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "META",
+        "price": 117.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      },
+      {
+        "symbol": "NFLX",
+        "price": 129.0,
+        "change": 1.5,
+        "change_percent": 1.5,
+        "volume": 1000000,
+        "market_cap": null,
+        "pe_ratio": null,
+        "timestamp": "2025-09-10T20:54:34.196293"
+      }
+    ],
+    "economic_indicators": {
+      "gdp_growth": 2.1,
+      "inflation_rate": 3.2,
+      "unemployment_rate": 4.1,
+      "interest_rate": 5.25
+    },
+    "sentiment_analysis": {
+      "sentiment": "bullish",
+      "confidence": 0.9,
+      "positive_ratio": 1.0,
+      "avg_change": 1.5,
+      "total_symbols": 10
+    },
+    "data_timestamp": "2025-09-10T20:54:34.196293"
+  },
+  {
+    "agent": "Real-time News & Sentiment Agent",
+    "insight": "Analyzed 5 recent financial news articles. Sentiment: positive (confidence: 0.90). Strong positive news sentiment suggests bullish market conditions. Positive articles: 5",
+    "confidence": 0.9,
+    "news_data": [
+      {
+        "title": "Tech Stocks Rally on Strong Earnings Reports",
+        "description": "Major technology companies report better-than-expected quarterly results, driving market optimism.",
+        "url": "https://example.com/tech-rally",
+        "published_at": "2025-09-10T20:54:34.196293",
+        "source": "Financial Times",
+        "sentiment_score": 0.7
+      },
+      {
+        "title": "Federal Reserve Signals Potential Rate Cut",
+        "description": "Central bank officials hint at possible interest rate reduction in upcoming meetings.",
+        "url": "https://example.com/fed-signals",
+        "published_at": "2025-09-10T20:54:34.196293",
+        "source": "Reuters",
+        "sentiment_score": 0.7
+      },
+      {
+        "title": "Oil Prices Surge on Supply Concerns",
+        "description": "Crude oil prices jump 3% amid geopolitical tensions and supply chain disruptions.",
+        "url": "https://example.com/oil-surge",
+        "published_at": "2025-09-10T20:54:34.196293",
+        "source": "Bloomberg",
+        "sentiment_score": 0.7
+      },
+      {
+        "title": "Cryptocurrency Market Shows Signs of Recovery",
+        "description": "Bitcoin and other digital assets gain momentum as institutional adoption increases.",
+        "url": "https://example.com/crypto-recovery",
+        "published_at": "2025-09-10T20:54:34.196293",
+        "source": "CoinDesk",
+        "sentiment_score": 0.7
+      },
+      {
+        "title": "Retail Sales Exceed Expectations",
+        "description": "Consumer spending data shows stronger-than-anticipated growth in key sectors.",
+        "url": "https://example.com/retail-sales",
+        "published_at": "2025-09-10T20:54:34.196293",
+        "source": "MarketWatch",
+        "sentiment_score": 0.7
+      }
+    ],
+    "sentiment_analysis": {
+      "sentiment": "positive",
+      "confidence": 0.9,
+      "positive_count": 5,
+      "negative_count": 0,
+      "total_articles": 5,
+      "positive_ratio": 1.0
+    },
+    "data_timestamp": "2025-09-10T20:54:34.196293"
+  },
+  {
+    "agent": "Investment Chatbot & Financial Advisor",
+    "response": "Hello! I'm your AI investment advisor. How can I help you with your investment questions today?",
+    "confidence": 0.9,
+    "suggestions": [
+      "What is ROI and how is it calculated?",
+      "Explain Beta and its significance",
+      "What's a good Sharpe ratio?",
+      "How should I diversify my portfolio?",
+      "What's the difference between value and growth investing?"
+    ]
+  }
+]

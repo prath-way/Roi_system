@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Explainability{% endblock %}
+{% block content %}
+<h4 class="page-title">Explainability</h4>
+<div class="row g-3">
+	<div class="col-lg-8">
+		<div class="panel-card">
+			<div class="panel-title">Feature Attribution Analysis</div>
+			<div id="featureAnalysis">Click "Run XAI Analysis" to see feature importance breakdown...</div>
+		</div>
+	</div>
+	<div class="col-lg-4">
+		<div class="panel-card">
+			<div class="panel-title">Counterfactual Recommendations</div>
+			<div id="counterfactualRecs">Waiting for analysis...</div>
+		</div>
+	</div>
+</div>
+<div class="row mt-3">
+	<div class="col-12">
+		<div class="panel-card">
+			<div class="d-flex justify-content-between align-items-center">
+				<div class="panel-title">XAI ROI Attribution</div>
+				<button class="btn btn-primary" onclick="runXaiAnalysis()">
+					<i class="fa-solid fa-brain me-2"></i>Run XAI Analysis
+				</button>
+			</div>
+			<div id="xaiResults"></div>
+		</div>
+	</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function runXaiAnalysis() {
+	const btn = document.querySelector('button');
+	btn.disabled = true;
+	btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing...';
+	
+	try {
+		const response = await fetch('/api/agent/xai_roi_attribution_agent', {
+			method: 'POST',
+			headers: {'Content-Type': 'application/json'}
+		});
+		const data = await response.json();
+		
+		if (response.ok) {
+			displayXaiResults(data.result);
+		} else {
+			document.getElementById('xaiResults').innerHTML = '<div class="text-danger">Error: ' + data.error + '</div>';
+		}
+	} catch (error) {
+		document.getElementById('xaiResults').innerHTML = '<div class="text-danger">Network error: ' + error.message + '</div>';
+	} finally {
+		btn.disabled = false;
+		btn.innerHTML = '<i class="fa-solid fa-brain me-2"></i>Run XAI Analysis';
+	}
+}
+
+function displayXaiResults(result) {
+	// Display main insight
+	document.getElementById('xaiResults').innerHTML = `
+		<div class="mb-3">
+			<div class="fw-bold text-white">Analysis Summary</div>
+			<div class="text-muted">${result.insight}</div>
+		</div>
+	`;
+	
+	// Display feature analysis
+	const featureHtml = result.top_features.map(f => `
+		<div class="d-flex justify-content-between align-items-center mb-2 p-2" style="background: rgba(255,255,255,0.05); border-radius: 8px;">
+			<div>
+				<div class="fw-bold">${f.name.replace(/_/g, ' ').toUpperCase()}</div>
+				<div class="small text-muted">${f.description}</div>
+			</div>
+			<div class="text-end">
+				<div class="badge ${f.direction === 'positive' ? 'bg-success' : 'bg-danger'}">${f.direction}</div>
+				<div class="small">${(f.importance * 100).toFixed(1)}%</div>
+			</div>
+		</div>
+	`).join('');
+	document.getElementById('featureAnalysis').innerHTML = featureHtml;
+	
+	// Display counterfactual recommendations
+	const recsHtml = result.counterfactual_recommendations.map(rec => `
+		<div class="mb-2 p-2" style="background: rgba(255,255,255,0.05); border-radius: 8px;">
+			<div class="fw-bold small">${rec.description}</div>
+			<div class="small text-muted">
+				Current: ${rec.current_value} → Suggested: ${rec.suggested_change}
+			</div>
+			<div class="small text-success">Expected ROI impact: ${rec.expected_roi_impact}</div>
+		</div>
+	`).join('');
+	document.getElementById('counterfactualRecs').innerHTML = recsHtml || '<div class="text-muted">No recommendations needed - target achieved!</div>';
+}
+</script>
+{% endblock %}
